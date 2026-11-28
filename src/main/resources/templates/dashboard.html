@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+<head th:replace="~{fragments :: head('dashboard.title')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main id="content">
+  <h1 th:text="#{dashboard.title}">Aanvragen</h1>
+  <p class="lede" th:text="#{dashboard.intro}">Intro</p>
+  <p th:if="${#lists.isEmpty(leads)}" th:text="#{dashboard.empty}">Leeg</p>
+  <ul class="cards">
+    <li th:each="lead : ${leads}">
+      <a class="card" th:href="@{/dashboard/{id}(id=${lead.id})}">
+        <span class="score" th:classappend="${lead.analysis.seriousnessLabel}">
+          <strong th:text="${lead.analysis.seriousnessScore}">0</strong>
+          <span th:text="#{|score.${lead.analysis.seriousnessLabel}|}">label</span>
+        </span>
+        <span class="card-body">
+          <span class="who">
+            <strong th:text="${lead.name}">Naam</strong>
+            <em th:if="${lead.sample}" th:text="#{dashboard.sample}">voorbeeld</em>
+          </span>
+          <span class="meta" th:text="${lead.municipality + ' · ' + #strings.toUpperCase(lead.preferredLanguage)}">Gent · NL</span>
+          <span class="meta">
+            <span th:text="#{|status.${lead.status}|}">nieuw</span>
+            ·
+            <time th:text="${@timeFormat.format(lead.receivedAt, #locale)}">datum</time>
+          </span>
+        </span>
+      </a>
+    </li>
+  </ul>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: warmtewerk-demo
+  messages:
+    basename: messages
+    encoding: UTF-8
+  thymeleaf:
+    cache: false
+  ai:
+    # The OpenAI starter is on the classpath, but this demo builds the chat
+    # client itself so a missing API key does not stop startup.
+    model:
+      chat: none
+      embedding: none
+      embedding.text: none
+      embedding.multimodal: none
+      image: none
+      moderation: none
+      audio:
+        speech: none
+        transcription: none
+
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+
+app:
+  llm:
+    api-key: ${LLM_API_KEY:}
+    base-url: ${LLM_BASE_URL:https://api.x.ai}
+    model: ${LLM_MODEL:grok-4.7}
+
+logging:
+  level:
+    be.warmtewerk.demo: INFO

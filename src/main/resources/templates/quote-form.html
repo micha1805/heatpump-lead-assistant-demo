@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+<head th:replace="~{fragments :: head('form.title')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main id="content" class="narrow">
+  <h1 th:text="#{form.title}">Offerte</h1>
+  <p class="lede" th:text="#{form.intro}">Intro</p>
+  <form class="stack" th:action="@{/offerte}" th:object="${form}" method="post" novalidate>
+    <label>
+      <span th:text="#{form.name}">Naam</span>
+      <input type="text" th:field="*{name}" th:errorclass="invalid" autocomplete="name" required maxlength="80">
+      <small class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}">fout</small>
+    </label>
+    <label>
+      <span th:text="#{form.email}">E-mail</span>
+      <input type="email" th:field="*{email}" th:errorclass="invalid" autocomplete="email" required maxlength="120">
+      <small class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">fout</small>
+    </label>
+    <label>
+      <span th:text="#{form.phone}">Telefoon</span>
+      <input type="tel" th:field="*{phone}" th:errorclass="invalid" autocomplete="tel" maxlength="40"
+             th:placeholder="#{form.phone.hint}">
+      <small class="error" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}">fout</small>
+    </label>
+    <div class="split">
+      <label>
+        <span th:text="#{form.postcode}">Postcode</span>
+        <input type="text" th:field="*{postcode}" th:errorclass="invalid" inputmode="numeric"
+               pattern="[0-9]{4}" maxlength="4" required autocomplete="postal-code">
+        <small class="error" th:if="${#fields.hasErrors('postcode')}" th:errors="*{postcode}">fout</small>
+      </label>
+      <label>
+        <span th:text="#{form.municipality}">Gemeente</span>
+        <input type="text" th:field="*{municipality}" th:errorclass="invalid" required maxlength="80">
+        <small class="error" th:if="${#fields.hasErrors('municipality')}" th:errors="*{municipality}">fout</small>
+      </label>
+    </div>
+    <label>
+      <span th:text="#{form.message}">Bericht</span>
+      <textarea th:field="*{message}" th:errorclass="invalid" rows="7" required maxlength="2000"></textarea>
+      <small class="hint" th:text="#{form.message.hint}">hint</small>
+      <small class="error" th:if="${#fields.hasErrors('message')}" th:errors="*{message}">fout</small>
+    </label>
+    <label>
+      <span th:text="#{form.language}">Taal</span>
+      <select th:field="*{preferredLanguage}">
+        <option value="nl" th:text="#{form.lang.nl}">Nederlands</option>
+        <option value="fr" th:text="#{form.lang.fr}">Français</option>
+      </select>
+      <small class="error" th:if="${#fields.hasErrors('preferredLanguage')}" th:errors="*{preferredLanguage}">fout</small>
+    </label>
+    <button type="submit" th:text="#{form.submit}">Verstuur</button>
+    <p class="hint" th:text="#{form.wait}">Wacht</p>
+  </form>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

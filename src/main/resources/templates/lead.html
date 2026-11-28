@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+<head th:replace="~{fragments :: head('dashboard.title')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main id="content" class="narrow">
+  <p><a th:href="@{/dashboard}" th:text="#{lead.back}">Terug</a></p>
+  <h1>
+    <span th:text="${lead.name}">Naam</span>
+    <em class="pill" th:if="${lead.sample}" th:text="#{dashboard.sample}">voorbeeld</em>
+  </h1>
+  <p class="meta-line">
+    <span th:text="#{|status.${lead.status}|}">nieuw</span>
+    ·
+    <time th:text="${@timeFormat.format(lead.receivedAt, #locale)}">datum</time>
+  </p>
+
+  <section class="panel">
+    <h2 th:text="#{lead.request}">Aanvraag</h2>
+    <dl>
+      <div>
+        <dt th:text="#{lead.place}">Plaats</dt>
+        <dd th:text="${lead.postcode + ' ' + lead.municipality}">9000 Gent</dd>
+      </div>
+      <div>
+        <dt th:text="#{lead.contact}">Contact</dt>
+        <dd>
+          <span th:text="${lead.email}">mail</span>
+          ·
+          <span th:if="${lead.phone.isBlank()}" th:text="#{lead.phone.empty}">geen</span>
+          <span th:unless="${lead.phone.isBlank()}" th:text="${lead.phone}">tel</span>
+          ·
+          <span th:text="${#strings.toUpperCase(lead.preferredLanguage)}">NL</span>
+        </dd>
+      </div>
+    </dl>
+    <p class="pre" th:text="${lead.message}">bericht</p>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2 th:text="#{lead.summary}">Samenvatting</h2>
+      <span class="score" th:classappend="${lead.analysis.seriousnessLabel}">
+        <strong th:text="${lead.analysis.seriousnessScore}">0</strong>
+        <span th:text="#{|score.${lead.analysis.seriousnessLabel}|}">label</span>
+      </span>
+    </div>
+    <p class="origin" th:text="#{|origin.${lead.analysisOrigin}|}">oorsprong</p>
+    <h3 th:text="#{lead.facts}">Feiten</h3>
+    <ul th:if="${!#lists.isEmpty(lead.analysis.keyFacts)}">
+      <li th:each="fact : ${lead.analysis.keyFacts}" th:text="${fact}">feit</li>
+    </ul>
+    <p th:if="${#lists.isEmpty(lead.analysis.keyFacts)}" th:text="#{lead.none}">geen</p>
+    <h3 th:text="#{lead.missing}">Ontbreekt</h3>
+    <ul th:if="${!#lists.isEmpty(lead.analysis.missingInfo)}">
+      <li th:each="item : ${lead.analysis.missingInfo}" th:text="${item}">item</li>
+    </ul>
+    <p th:if="${#lists.isEmpty(lead.analysis.missingInfo)}" th:text="#{lead.none}">geen</p>
+    <h3 th:text="#{lead.why}">Waarom</h3>
+    <p th:text="${lead.analysis.seriousnessJustification}">toelichting</p>
+    <aside class="premium">
+      <p class="flag" th:text="#{lead.premium.flag}">Indicatief</p>
+      <h3 th:text="#{lead.premium}">Premie</h3>
+      <p class="pre" th:text="${lead.analysis.premiumNote}">nota</p>
+      <p><a href="https://www.vlaanderen.be/mijn-verbouwpremie" target="_blank" rel="noopener"
+            th:text="#{lead.premium.link}">Mijn VerbouwPremie</a></p>
+    </aside>
+  </section>
+
+  <section class="panel">
+    <h2 th:text="#{lead.reply}">Antwoord</h2>
+    <p class="pre" th:text="${lead.analysis.customerReply}">brief</p>
+  </section>
+
+  <section class="panel">
+    <h2 th:text="#{lead.follow.title}">Opvolging</h2>
+    <div th:if="${lead.followUp == null}">
+      <p th:text="#{lead.follow.help}">Uitleg</p>
+      <form th:action="@{/dashboard/{id}/follow-up(id=${lead.id})}" method="post">
+        <button type="submit" th:text="#{lead.follow.button}">Simuleer</button>
+      </form>
+      <p class="hint" th:text="#{lead.follow.wait}">Wacht</p>
+    </div>
+    <div th:if="${lead.followUp != null}">
+      <p class="origin" th:text="#{|origin.${lead.followUp.origin}|}">oorsprong</p>
+      <h3 th:text="#{lead.follow.slot}">Moment</h3>
+      <p class="slot" th:text="${lead.followUp.visitSlot.label(lead.preferredLanguage)}">slot</p>
+      <h3 th:text="#{lead.follow.draft}">Bericht</h3>
+      <p class="pre" th:text="${lead.followUp.message}">tekst</p>
+    </div>
+  </section>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>
