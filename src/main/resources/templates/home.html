@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+<head th:replace="~{fragments :: head('home.title')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main id="content">
+  <section class="hero">
+    <p class="kicker" th:text="#{home.kicker}">Gent</p>
+    <h1 th:text="#{home.title}">Warmtepompen</h1>
+    <p class="lede" th:text="#{home.lede}">Uitleg</p>
+    <p class="actions">
+      <a class="button" th:href="@{/offerte}" th:text="#{home.cta.quote}">Offerte</a>
+      <a class="button secondary" th:href="@{/dashboard}" th:text="#{home.cta.dashboard}">Bord</a>
+    </p>
+  </section>
+  <section>
+    <h2 th:text="#{home.steps.title}">Stappen</h2>
+    <ol class="steps">
+      <li>
+        <h3 th:text="#{home.step1.title}">1</h3>
+        <p th:text="#{home.step1.text}">Aanvraag</p>
+      </li>
+      <li>
+        <h3 th:text="#{home.step2.title}">2</h3>
+        <p th:text="#{home.step2.text}">Teksten</p>
+      </li>
+      <li>
+        <h3 th:text="#{home.step3.title}">3</h3>
+        <p th:text="#{home.step3.text}">Opvolging</p>
+      </li>
+    </ol>
+  </section>
+  <section>
+    <h2 th:text="#{home.services.title}">Diensten</h2>
+    <ul class="services">
+      <li>
+        <h3 th:text="#{home.service.hp}">Warmtepompen</h3>
+        <p th:text="#{home.service.hp.text}">Tekst</p>
+      </li>
+      <li>
+        <h3 th:text="#{home.service.ins}">Isolatie</h3>
+        <p th:text="#{home.service.ins.text}">Tekst</p>
+      </li>
+      <li>
+        <h3 th:text="#{home.service.svc}">Nazicht</h3>
+        <p th:text="#{home.service.svc.text}">Tekst</p>
+      </li>
+    </ul>
+  </section>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+<head th:replace="~{fragments :: head('notfound.title')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main id="content" class="narrow">
+  <h1 th:text="#{notfound.title}">Niet gevonden</h1>
+  <p th:text="#{notfound.text}">Weg.</p>
+  <p><a class="button" th:href="@{/dashboard}" th:text="#{notfound.link}">Terug</a></p>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

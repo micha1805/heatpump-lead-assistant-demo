@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+<head th:replace="~{fragments :: head('result.title')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main id="content" class="narrow">
+  <h1 th:text="#{result.title}">Ontvangen</h1>
+  <p class="lede" th:text="#{result.intro}">Intro</p>
+  <p class="origin" th:text="#{|origin.${lead.analysisOrigin}|}">oorsprong</p>
+  <article class="letter">
+    <h2 th:text="#{result.reply}">Antwoord</h2>
+    <p class="pre" th:text="${lead.analysis.customerReply}">Beste …</p>
+  </article>
+  <p th:text="#{result.note}">Kaart</p>
+  <p class="actions">
+    <a class="button" th:href="@{/dashboard/{id}(id=${lead.id})}" th:text="#{result.toDashboard}">Installateur</a>
+  </p>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

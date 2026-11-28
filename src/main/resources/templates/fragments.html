@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="nl">
+<head th:fragment="head(titleKey)">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title th:text="#{${titleKey}} + ' · ' + #{meta.brand}">WarmteWerk Gent</title>
+  <link rel="stylesheet" th:href="@{/css/site.css}">
+</head>
+<body>
+<header th:fragment="header" class="site-header">
+  <a class="skip" href="#content" th:text="#{nav.skip}">Naar de inhoud</a>
+  <div class="bar">
+    <a class="brand" th:href="@{/}">
+      <span class="mark" aria-hidden="true"></span>
+      <span>
+        <strong th:text="#{meta.brand}">WarmteWerk Gent</strong>
+        <small th:text="#{footer.tagline}">Warmte en isolatie</small>
+      </span>
+    </a>
+    <nav class="nav" aria-label="main">
+      <a th:href="@{/}" th:text="#{nav.home}"
+         th:classappend="${currentPath == '/'} ? 'is-active' : ''">Home</a>
+      <a th:href="@{/offerte}" th:text="#{nav.quote}"
+         th:classappend="${#strings.startsWith(currentPath, '/offerte')} ? 'is-active' : ''">Offerte</a>
+      <a th:href="@{/dashboard}" th:text="#{nav.dashboard}"
+         th:classappend="${#strings.startsWith(currentPath, '/dashboard')} ? 'is-active' : ''">Bord</a>
+    </nav>
+    <p class="langs">
+      <a th:href="@{${currentPath}(lang='nl')}" hreflang="nl"
+         th:classappend="${#locale.language == 'nl'} ? 'is-active' : ''" th:text="#{lang.nl}">NL</a>
+      <a th:href="@{${currentPath}(lang='fr')}" hreflang="fr"
+         th:classappend="${#locale.language == 'fr'} ? 'is-active' : ''" th:text="#{lang.fr}">FR</a>
+    </p>
+  </div>
+  <p class="banner" th:text="#{banner.text}">Fictieve demo.</p>
+  <p class="mode" th:if="${llm.live}" th:text="#{mode.live(${llm.model}, ${llm.baseUrl})}">Model</p>
+  <p class="mode" th:unless="${llm.live}" th:text="#{mode.offline}">Offline</p>
+</header>
+<footer th:fragment="footer" class="site-footer">
+  <p><strong th:text="#{meta.brand}">WarmteWerk Gent</strong> · <span th:text="#{footer.address}">Demokaai 1</span></p>
+  <p th:text="#{footer.note}">Disclaimer</p>
+</footer>
+</body>
+</html>
